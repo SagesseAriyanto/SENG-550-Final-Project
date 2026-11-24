@@ -39,13 +39,19 @@
 
 ## Individual Contributions
 * **Sagesse Ariyanto (`30219629`)**
-  * **What:** `Created the GitHub repository, presentation template, and IEEE report template.`
-  * **Why:** `To create an effective structure for the project and ensure streamlined workflow.`
-  * **How:** `setup GitHub repo with initial files, and use Google Docs and Google Slides for collaboration.`
+  * **Technical Contributions:**
+    * **What:** `None yet.`
+    * **Why:** `N/A`
+    * **How:** `N/A`
+  * **Non-Technical Contributions:**
+    * Created the GitHub repository.
+    * Prepared the presentation and IEEE report templates.
 * **Alisha Malik (`30174405`)**
-  * **What:** `Placeholder`
-  * **Why:** `Placeholder`
-  * **How:** `Placeholder`
+  * **Technical Contributions:**
+    * **What:** `Placeholder`
+    * **Why:** `Placeholder`
+    * **How:** `Placeholder`
+  * **Non-Technical Contributions:** `Placeholder`
 * **Ahmed J. Tahmid (`30175756`)**
     * **What:** ` - Evaluated dataset options and chose the Alibaba cluster-trace-v2018
       - Helped split the project into 3 parts at the first meeting, and co-led Part 1 (the ELT pipeline) with Alisha
@@ -53,7 +59,10 @@
       - Set up Athena and defined the 4 raw tables from the trace schema
       - Cleaned the data and converted it to Parquet split by day (`curated_machine_usage`)
       - Averaged the readings into 1-, 5- and 15-minute tables `
+  * **Non-Technical Contributions:** `Placeholder`
 * **Bhavna Rikhi (`30171786`)**
+  * **Technical Contributions:**
     * **What:** `Placeholder`
     * **Why:** `Placeholder`
     * **How:** `Placeholder`
+  * **Non-Technical Contributions:** `Placeholder`
