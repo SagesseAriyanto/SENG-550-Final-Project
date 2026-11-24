@@ -38,9 +38,9 @@
 
 ## Individual Contributions
 * **Sagesse Ariyanto (`30219629`)**
-  * **What:** `[Placeholder: Specific scripts, pipeline stages, or models implemented]`
-  * **Why:** `[Placeholder: Rationale for selecting the chosen approach, algorithm, or technology]`
-  * **How:** `[Placeholder: Core technical operations, data flow, and key coding decisions]`
+  * **What:** `Created the GitHub repository, presentation template, and IEEE report template.`
+  * **Why:** `To create an effective structure for the project and ensure streamlined workflow.`
+  * **How:** `setup GitHub repo with initial files, and use Google Docs and Google Slides for collaboration.`
 * **Alisha Malik (`30174405`)**
   * **What:** `[Placeholder: Specific scripts, pipeline stages, or models implemented]`
   * **Why:** `[Placeholder: Rationale for selecting the chosen approach, algorithm, or technology]`
