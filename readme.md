@@ -10,7 +10,7 @@
 | :--- | :--- | :--- | :--- |
 | **Code ZIP** | Dec 1 | Working code | `Group_9_SENG550_CloudWorkloadPrediction_Demo.zip` |
 | **Tech Demo** | Dec 2 | Live demo (ENA 305) | In-person |
-| **Presentation** | Dec 4 | Slides & 20-min video | [PPT Slides](#) (`Group_9_SENG550_CloudWorkloadPrediction_Presentation.pptx`) |
+| **Presentation** | Dec 4 | Slides & 20-min video | [PPT Slides](https://docs.google.com/presentation/d/1arG606yjptKayeS7pGjhPy4g503iShqIv5JrN72d7p4/edit?usp=sharing) (`Group_9_SENG550_CloudWorkloadPrediction_Presentation.pptx`) |
 | **Project Report** | Dec 4 | IEEE paper (5+ pages) | [IEEE Report](#) (`Group_9_SENG550_CloudWorkloadPrediction_ProjectReport.pdf`) |
 
 </td>
