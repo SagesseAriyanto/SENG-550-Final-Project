@@ -47,9 +47,12 @@
   * **Why:** `Placeholder`
   * **How:** `Placeholder`
 * **Ahmed J. Tahmid (`30175756`)**
-    * **What:** `Placeholder`
-    * **Why:** `Placeholder`
-    * **How:** `Placeholder`
+    * **What:** ` - Evaluated dataset options and chose the Alibaba cluster-trace-v2018
+- Helped split the project into 3 parts at the first meeting, and co-led Part 1 (the ELT pipeline) with Alisha
+- Set up the group's AWS environment
+- Set up Athena and defined the 4 raw tables from the trace schema
+- Cleaned the data and converted it to Parquet split by day (`curated_machine_usage`)
+- Averaged the readings into 1-, 5- and 15-minute tables '
 * **Bhavna Rikhi (`30171786`)**
     * **What:** `Placeholder`
     * **Why:** `Placeholder`
