@@ -51,15 +51,13 @@ The CSV files don't include column names. Use Alibaba's [schema](https://github.
 3. **Analyze the data (Sagesse):** Look for workload patterns and predict resource usage with machine learning.
 4. **Evaluate the results (Bhavna):** Compare processing time and prediction quality using different amounts of data and cluster sizes (use AWS EMR/AWS Glue).
 
-## Project Files
-
-The submission includes:
+**Project files:**
 
 - `main.py` — runs the pipeline.
 - `athena_client.py` — connects to Athena.
-- `pipeline/` — contains the data-processing scripts.
-- `ml.ipynb` — contains the machine-learning analysis.
-- `results/` — contains generated reports.
+- `pipeline/` — data-processing scripts.
+- `ml.ipynb` — machine-learning analysis.
+- `results/` — generated reports.
 
 ## Setup
 You need an authenticator app (Google Authenticator, Duo, etc.) added as an MFA device on your AWS account. Passkeys don't work with the CLI.
