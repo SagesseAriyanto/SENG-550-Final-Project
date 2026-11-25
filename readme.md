@@ -49,7 +49,7 @@ The CSV files don't include column names. Use Alibaba's [schema](https://github.
 1. **Store the data (Jawad & Alisha):** Keep the original files in Amazon S3.
 2. **Prepare the data (Jawad & Alisha):** Use Spark to clean and combine the files, then save them in Parquet format.
 3. **Analyze the data (Sagesse):** Look for workload patterns and predict resource usage with machine learning.
-4. **Evaluate the results (Bhavna):** Compare processing time and prediction quality using different amounts of data and cluster sizes.
+4. **Evaluate the results (Bhavna):** Compare processing time and prediction quality using different amounts of data and cluster sizes (use AWS EMR/AWS Glue).
 
 ## Setup
 You need an authenticator app (Google Authenticator, Duo, etc.) added as an MFA device on your AWS account. Passkeys don't work with the CLI.
