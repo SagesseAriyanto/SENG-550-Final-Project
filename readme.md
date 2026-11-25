@@ -53,12 +53,7 @@ The CSV files don't include column names. Use Alibaba's [schema](https://github.
 
 ## Project Files
 
-The demo code, notebook, requirements, and generated results are in [`Group_9_SENG550_CloudWorkloadPrediction_Demo/`](./Group_9_SENG550_CloudWorkloadPrediction_Demo/).
-
-- `main.py` runs the pipeline.
-- `athena_client.py` connects to Athena.
-- `pipeline/` contains the profiling, cleaning, and warehouse-building steps.
-- `results/` contains the generated CSV reports.
+The submission includes `main.py` to run the pipeline, `athena_client.py` to connect to Athena, `pipeline/` for the data-processing scripts, `ml.ipynb` for machine-learning analysis, and `results/` for generated reports.
 
 ## Setup
 You need an authenticator app (Google Authenticator, Duo, etc.) added as an MFA device on your AWS account. Passkeys don't work with the CLI.
