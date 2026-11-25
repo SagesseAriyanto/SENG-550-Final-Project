@@ -28,9 +28,19 @@
 </table>
 
 ## Project Summary
-* **Objective:** Build a scalable data-processing and analytics pipeline using public cloud workload traces (CPU utilization, memory consumption, task execution times, and resource allocation records).
-* **Engineering:** Profile the 5Vs and data quality; implement scalable storage and ETL/ELT workflows (Python, SQL/NoSQL, and/or Apache Spark).
-* **Analytics:** Apply regression, time-series forecasting, and/or clustering to predict resource demand; evaluate accuracy, throughput, latency, and scalability against baselines.
+- **Dataset ([Alibaba `cluster-trace-v2018`](https://github.com/alibaba/clusterdata/blob/master/cluster-trace-v2018/trace_2018.md) | [Schema](https://github.com/alibaba/clusterdata/blob/master/cluster-trace-v2018/schema.txt)):** 8 days of production telemetry across ~4,000 machines running mixed online services and batch jobs, using four core tables: `machine_meta.csv` (capacity), `machine_usage.csv` (CPU/memory utilization), `container_meta.csv` (resource allocation), and `batch_task.csv` (task execution times).
+- **1. Ingestion & Raw Storage (Amazon S3):** Upload raw headerless CSVs to `s3://seng550-alibaba-trace/raw/` and apply table definitions from `schema.txt`.
+- **2. Distributed ETL & Feature Engineering (Spark / Athena):**
+  - *Clean:* Filter invalid sensor anomalies (`< 0` or `> 100`, catching `-1` and `101`) and null timestamps.
+  - *Transform & Join:* Compute `task_duration = end_time - start_time`, join utilization with machine metadata, and aggregate into 1-, 5-, and 15-minute windows with lag features (`cpu_t-1`, `cpu_t-2`, `mem_t-1`).
+  - *Load:* Write curated tables back to `s3://seng550-alibaba-trace/curated/` in Apache Parquet format and measure CSV vs. Parquet storage compression.
+- **3. Machine Learning & Pattern Discovery (Spark MLlib / Python):**
+  - *Clustering:* Run **K-Means** on CPU, memory, and task density to identify workload archetypes (e.g., Idle/Over-provisioned, CPU-Intensive Batch, Memory-Heavy Online Service, Balanced).
+  - *Forecasting:* Train **Linear Regression** (baseline), **Random Forest**, and **Gradient-Boosted Trees (GBT)** to predict $t+1$ CPU and memory demand.
+- **4. Scalability & Performance Benchmarking:**
+  - *Horizontal Scaling:* Compare execution time, speedup, and throughput (rows/sec, MB/sec) across 1-, 2-, and 4-worker clusters.
+  - *Data Volume Scaling:* Evaluate runtime and throughput across 1-, 4-, and 8-day trace subsets.
+  - *Monitoring Intervals:* Benchmark prediction accuracy ($\text{RMSE}$, $\text{MAE}$, $R^2$) and processing latency across 10-second, 1-minute, and 5-minute intervals.
 
 ## Setup
 You need an authenticator app (Google Authenticator, Duo, etc.) added as an MFA device on your AWS account. Passkeys don't work with the CLI.
