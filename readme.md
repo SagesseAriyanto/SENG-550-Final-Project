@@ -53,7 +53,13 @@ The CSV files don't include column names. Use Alibaba's [schema](https://github.
 
 ## Project Files
 
-The submission includes `main.py` to run the pipeline, `athena_client.py` to connect to Athena, `pipeline/` for the data-processing scripts, `ml.ipynb` for machine-learning analysis, and `results/` for generated reports.
+The submission includes:
+
+- `main.py` — runs the pipeline.
+- `athena_client.py` — connects to Athena.
+- `pipeline/` — contains the data-processing scripts.
+- `ml.ipynb` — contains the machine-learning analysis.
+- `results/` — contains generated reports.
 
 ## Setup
 You need an authenticator app (Google Authenticator, Duo, etc.) added as an MFA device on your AWS account. Passkeys don't work with the CLI.
