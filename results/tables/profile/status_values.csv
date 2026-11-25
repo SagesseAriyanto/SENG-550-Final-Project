@@ -1,0 +1,11 @@
+status,machine_rows,container_rows,task_rows
+Failed,,,83276
+IMPORT_INSTALLING,5,,
+Running,,,129354
+Terminated,,,14059143
+USING,17587,,
+Waiting,,,23958
+allocated,,170,
+started,,368100,
+stopped,,2265,
+unknow,,5,

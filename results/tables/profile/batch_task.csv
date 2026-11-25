@@ -1,0 +1,2 @@
+row_count,jobs,duplicates,missing_task_name,missing_job_name,bad_plan_cpu,bad_plan_mem,bad_end_time,end_before_start
+14295731,4201014,0,0,0,61857,61857,78311,153

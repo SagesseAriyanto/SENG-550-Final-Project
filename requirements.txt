@@ -1,0 +1,4 @@
+pyarrow
+python-dotenv
+PyAthena[Pandas]
+aws-mfa

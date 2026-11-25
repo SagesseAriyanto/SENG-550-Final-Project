@@ -33,9 +33,71 @@
 * **Analytics:** Apply regression, time-series forecasting, and/or clustering to predict resource demand; evaluate accuracy, throughput, latency, and scalability against baselines.
 
 ## Setup
-1. **Step 1:** `[Placeholder: Environment setup and dependency installation]`
-2. **Step 2:** `[Placeholder: Dataset download and database initialization]`
-3. **Step 3:** `[Placeholder: Pipeline execution and model evaluation commands]`
+You need an authenticator app (Google Authenticator, Duo, etc.) added as an MFA device on your AWS account. Passkeys don't work with the CLI.
+
+1. **Step 1: Install dependencies**
+
+   **Mac**
+   ```
+   brew install awscli
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
+   **Windows**
+   ```
+   winget install -e --id Amazon.AWSCLI
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   ```
+
+2. **Step 2: Connect to AWS**
+
+   Add your access key. Use `us-east-1` for the region and `json` for the output.
+   ```
+   aws configure
+   ```
+   Open the credentials file:
+
+   **Mac**
+   ```
+   open -e ~/.aws/credentials
+   ```
+   **Windows**
+   ```
+   notepad $env:USERPROFILE\.aws\credentials
+   ```
+   Change it to (for both):
+   ```
+   [default-long-term]
+   aws_access_key_id = YOUR_ACCESS_KEY_ID
+   aws_secret_access_key = YOUR_SECRET_ACCESS_KEY
+   aws_mfa_device = arn:aws:iam::247011206135:mfa/YOUR_DEVICE_NAME
+   ```
+   Make a `.env` file in the project root:
+   ```
+   AWS_REGION=us-east-1
+   ATHENA_DATABASE=seng550
+   ATHENA_S3_STAGING=s3://seng550-cloud-traces/athena-results/
+   ```
+
+3. **Step 3: Run the pipeline**
+
+   Log in first. It lasts 12 hours.
+   ```
+   aws-mfa
+   ```
+   Then run:
+
+   **Mac**
+   ```
+   python3 main.py
+   ```
+   **Windows**
+   ```
+   python main.py
+   ```
 
 ## Individual Contributions
 * **Sagesse Ariyanto (`30219629`)**
