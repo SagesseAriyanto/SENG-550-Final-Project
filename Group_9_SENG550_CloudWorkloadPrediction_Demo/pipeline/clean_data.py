@@ -5,9 +5,9 @@ from pathlib import Path
 import boto3
 import pandas as pd
 
-from src.athena_connection import execute, query
+from athena_client import execute, query
 
-OUT_DIR = Path("results/tables/cleaning")
+OUT_DIR = Path("results") / "tables" / "cleaning"
 BUCKET = "seng550-cloud-traces"
 
 # raw_machine_usage is an additional table that has already been cleaned

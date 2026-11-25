@@ -1,13 +1,13 @@
-"""Building the galaxy schema"""
+"""Build the Galaxy schema tables in Athena."""
 
 from pathlib import Path
 
 import boto3
 import pandas as pd
 
-from src.athena_connection import execute, query
+from athena_client import execute, query
 
-OUT_DIR = Path("results/tables/warehouse")
+OUT_DIR = Path("results") / "tables" / "warehouse"
 BUCKET = "seng550-cloud-traces"
 
 # time stamps are provided in seconds and are being standardized to hours

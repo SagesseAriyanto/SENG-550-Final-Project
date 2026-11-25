@@ -1,4 +1,6 @@
+# connects local python environment to AWS athena.
 import os
+
 from dotenv import load_dotenv
 from pyathena import connect
 from pyathena.pandas.cursor import PandasCursor

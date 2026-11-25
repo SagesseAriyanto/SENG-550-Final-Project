@@ -2,9 +2,9 @@
 
 from pathlib import Path
 
-from src.athena_connection import query
+from athena_client import query
 
-OUT_DIR = Path("results/tables/profile")
+OUT_DIR = Path("results") / "tables" / "profile"
 
 # 691200 is equivalent to 8 days in seconds (max stated in the dataset) using it as a cutoff val
 

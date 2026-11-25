@@ -51,6 +51,15 @@ The CSV files don't include column names. Use Alibaba's [schema](https://github.
 3. **Analyze the data (Sagesse):** Look for workload patterns and predict resource usage with machine learning.
 4. **Evaluate the results (Bhavna):** Compare processing time and prediction quality using different amounts of data and cluster sizes (use AWS EMR/AWS Glue).
 
+## Project Files
+
+The demo code, notebook, requirements, and generated results are in [`Group_9_SENG550_CloudWorkloadPrediction_Demo/`](./Group_9_SENG550_CloudWorkloadPrediction_Demo/).
+
+- `main.py` runs the pipeline.
+- `athena_client.py` connects to Athena.
+- `pipeline/` contains the profiling, cleaning, and warehouse-building steps.
+- `results/` contains the generated CSV reports.
+
 ## Setup
 You need an authenticator app (Google Authenticator, Duo, etc.) added as an MFA device on your AWS account. Passkeys don't work with the CLI.
 
@@ -58,6 +67,7 @@ You need an authenticator app (Google Authenticator, Duo, etc.) added as an MFA 
 
    **Mac**
    ```
+   cd Group_9_SENG550_CloudWorkloadPrediction_Demo
    brew install awscli
    python3 -m venv .venv
    source .venv/bin/activate
@@ -65,6 +75,7 @@ You need an authenticator app (Google Authenticator, Duo, etc.) added as an MFA 
    ```
    **Windows**
    ```
+   cd Group_9_SENG550_CloudWorkloadPrediction_Demo
    winget install -e --id Amazon.AWSCLI
    python -m venv .venv
    .venv\Scripts\Activate.ps1
@@ -94,7 +105,7 @@ You need an authenticator app (Google Authenticator, Duo, etc.) added as an MFA 
    aws_secret_access_key = YOUR_SECRET_ACCESS_KEY
    aws_mfa_device = arn:aws:iam::247011206135:mfa/YOUR_DEVICE_NAME
    ```
-   Make a `.env` file in the project root:
+   Make a `.env` file in the repository root:
    ```
    AWS_REGION=us-east-1
    ATHENA_DATABASE=seng550
