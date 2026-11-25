@@ -1,4 +1,5 @@
 """Running the ELT pipeline"""
+# calls 3 scripts in order to Athena: raw_data_profiling, data_cleaning, galaxy_schema
 
 from sql.transform import data_cleaning, galaxy_schema, raw_data_profiling
 from src.athena_connection import load_table

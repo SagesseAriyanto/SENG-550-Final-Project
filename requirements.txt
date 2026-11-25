@@ -2,3 +2,6 @@ pyarrow # to read parquet files
 python-dotenv # load .env file
 PyAthena[Pandas] # query Athena and return results as Pandas DataFrame
 aws-mfa # AWS authentication
+scikit-learn # machine learning
+matplotlib # plotting and visualizations
+ipykernel # Jupyter notebook
