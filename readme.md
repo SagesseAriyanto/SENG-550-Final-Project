@@ -28,19 +28,28 @@
 </table>
 
 ## Project Summary
-- **Dataset ([Alibaba `cluster-trace-v2018`](https://github.com/alibaba/clusterdata/blob/master/cluster-trace-v2018/trace_2018.md) | [Schema](https://github.com/alibaba/clusterdata/blob/master/cluster-trace-v2018/schema.txt)):** 8 days of production telemetry across ~4,000 machines running mixed online services and batch jobs, using four core tables: `machine_meta.csv` (capacity), `machine_usage.csv` (CPU/memory utilization), `container_meta.csv` (resource allocation), and `batch_task.csv` (task execution times).
-- **1. Ingestion & Raw Storage (Amazon S3):** Upload raw headerless CSVs to `s3://seng550-alibaba-trace/raw/` and apply table definitions from `schema.txt`.
-- **2. Distributed ETL & Feature Engineering (Spark / Athena):**
-  - *Clean:* Filter invalid sensor anomalies (`< 0` or `> 100`, catching `-1` and `101`) and null timestamps.
-  - *Transform & Join:* Compute `task_duration = end_time - start_time`, join utilization with machine metadata, and aggregate into 1-, 5-, and 15-minute windows with lag features (`cpu_t-1`, `cpu_t-2`, `mem_t-1`).
-  - *Load:* Write curated tables back to `s3://seng550-alibaba-trace/curated/` in Apache Parquet format and measure CSV vs. Parquet storage compression.
-- **3. Machine Learning & Pattern Discovery (Spark MLlib / Python):**
-  - *Clustering:* Run **K-Means** on CPU, memory, and task density to identify workload archetypes (e.g., Idle/Over-provisioned, CPU-Intensive Batch, Memory-Heavy Online Service, Balanced).
-  - *Forecasting:* Train **Linear Regression** (baseline), **Random Forest**, and **Gradient-Boosted Trees (GBT)** to predict $t+1$ CPU and memory demand.
-- **4. Scalability & Performance Benchmarking:**
-  - *Horizontal Scaling:* Compare execution time, speedup, and throughput (rows/sec, MB/sec) across 1-, 2-, and 4-worker clusters.
-  - *Data Volume Scaling:* Evaluate runtime and throughput across 1-, 4-, and 8-day trace subsets.
-  - *Monitoring Intervals:* Benchmark prediction accuracy ($\text{RMSE}$, $\text{MAE}$, $R^2$) and processing latency across 10-second, 1-minute, and 5-minute intervals.
+
+### Dataset
+
+We use Alibaba's [`cluster-trace-v2018`](https://github.com/alibaba/clusterdata/blob/master/cluster-trace-v2018/trace_2018.md), which records how computers and jobs behave. Each CSV file contains a different kind of information:
+
+| File | What it contains |
+|---|---|
+| `machine_meta.csv` | Details about each computer and its capacity |
+| `machine_usage.csv` | How each computer uses its CPU, memory, and other resources over time |
+| `container_meta.csv` | Details about each container and the resources it requests |
+| `container_usage.csv` | How much of those resources each container uses |
+| `batch_task.csv` | Batch jobs and the tasks they contain |
+| `batch_instance.csv` | Records of each task run |
+
+The CSV files don't include column names. Use Alibaba's [schema](https://github.com/alibaba/clusterdata/blob/master/cluster-trace-v2018/schema.txt) to see what each column means.
+
+### How the Project Works
+
+1. **Store the data:** Keep the original files in Amazon S3.
+2. **Prepare the data:** Use Spark to clean and combine the files, then save them in Parquet format.
+3. **Analyze the data:** Look for workload patterns and predict resource usage with machine learning.
+4. **Evaluate the results:** Compare processing time and prediction quality using different amounts of data and cluster sizes.
 
 ## Setup
 You need an authenticator app (Google Authenticator, Duo, etc.) added as an MFA device on your AWS account. Passkeys don't work with the CLI.
