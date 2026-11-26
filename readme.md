@@ -111,12 +111,14 @@ You need an authenticator app (Google Authenticator, Duo, etc.) added as an MFA 
    ATHENA_S3_STAGING=s3://seng550-cloud-traces/athena-results/
    ```
 
-3. **Step 3: Run the pipeline**
+3. **Step 3: Sign in and run the pipeline**
 
-   Log in first. It lasts 12 hours.
+   Your AWS session lasts 12 hours. Sign in with your authenticator code:
    ```
    aws-mfa
    ```
+   Enter the current 6-digit code when prompted.
+
    Then run:
 
    **Mac**
