@@ -43,6 +43,8 @@ We use Alibaba's [`cluster-trace-v2018`](https://github.com/alibaba/clusterdata/
 - `performance.ipynb` — performance and scalability evaluation.
 - `results/` — generated result tables and charts.
 
+![Data flow diagram](../Data%20Flow%20Diagram.png)
+
 ## Setup
 You need an authenticator app (Google Authenticator, Duo, etc.) added as an MFA device on your AWS account. Passkeys don't work with the CLI.
 
