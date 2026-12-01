@@ -153,13 +153,23 @@ You need an authenticator app (Google Authenticator, Duo, etc.) added as an MFA 
     * **How:** `Placeholder`
   * **Non-Technical Contributions:** `Placeholder`
 * **Ahmed J. Tahmid (`30175756`)**
-    * **What:** ` - Evaluated dataset options and chose the Alibaba cluster-trace-v2018
+    * **What:** `
       - Helped split the project into 3 parts at the first meeting, and co-led Part 1 (the ELT pipeline) with Alisha
       - Set up the group's AWS environment
       - Set up Athena and defined the 4 raw tables from the trace schema
       - Cleaned the data and converted it to Parquet split by day (`curated_machine_usage`)
       - Averaged the readings into 1-, 5- and 15-minute tables `
-  * **Non-Technical Contributions:** `Placeholder`
+      - Built the ML feature tables `features_1min`, `features_5min` and `features_15min` with lag features, rolling mean/std, hour of day, machine capacity, container-reserved resources, and next-window CPU/memory targets
+    * **Why:**
+      - Raw readings arrive at irregular intervals (~10–60 s) with gaps, so forecasting models need evenly spaced windows
+      - The project topic requires evaluating scalability across monitoring intervals, hence the 1-, 5- and 15-minute versions
+      - Keeping the pipeline in S3 + Athena (a serverless lakehouse) avoids the cost of running a database or cluster****
+    * **How:**
+      - ELT in Amazon Athena: raw CSVs loaded into S3, then transformed in place with SQL `CREATE TABLE AS SELECT` into Snappy-compressed Parquet
+      - Joined machine capacity (machine_meta) and each container's latest reservation (container_meta) per machine
+      - Verified every stage with row-count checks and a row-by-row spot-check of lag and target alignment
+  * **Non-Technical Contributions:** 
+   - Evaluated dataset options and chose the Alibaba cluster-trace-v2018
 * **Bhavna Rikhi (`30171786`)**
   * **Technical Contributions:**
     * **What:** `Placeholder`
