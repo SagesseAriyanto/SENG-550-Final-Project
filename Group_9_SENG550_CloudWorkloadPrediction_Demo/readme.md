@@ -1,7 +1,5 @@
 # SENG 550: Group 9
 **Topic 34:** Cloud Computing Resource Utilization and Workload Prediction
-
-**Overview:** [Final Project.pdf](./Final%20Project.pdf)
 <table>
 <tr>
 <td valign="top">
