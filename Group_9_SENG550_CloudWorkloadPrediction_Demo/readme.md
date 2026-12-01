@@ -32,7 +32,7 @@ We use Alibaba's [`cluster-trace-v2018`](https://github.com/alibaba/clusterdata/
 1. **Store data (Jawad):** Store Alibaba's trace data in Amazon S3.
 2. **Process data (Alisha):** Use Athena SQL to profile, clean, and prepare the data.
 3. **Analyze workloads (Sagesse):** Train Linear Regression and XGBoost models to predict CPU and memory use.
-4. **Evaluate models (Bhavna):** Test model performance and scalability.
+4. **Evaluate models (Bhavna):** Test model performance and scalability across different workloads.
 
 **Project files:**
 
