@@ -29,35 +29,21 @@
 
 ## Project Summary
 
-### Dataset
+We use Alibaba's [`cluster-trace-v2018`](https://github.com/alibaba/clusterdata/blob/master/cluster-trace-v2018/trace_2018.md) to study and predict cloud resource usage.
 
-We use Alibaba's [`cluster-trace-v2018`](https://github.com/alibaba/clusterdata/blob/master/cluster-trace-v2018/trace_2018.md), which records how computers and jobs behave. Each CSV file contains a different kind of information:
-
-| File | What it contains |
-|---|---|
-| `machine_meta.csv` | Details about each computer and its capacity |
-| `machine_usage.csv` | How each computer uses its CPU, memory, and other resources over time |
-| `container_meta.csv` | Details about each container and the resources it requests |
-| `container_usage.csv` | How much of those resources each container uses |
-| `batch_task.csv` | Batch jobs and the tasks they contain |
-| `batch_instance.csv` | Records of each task run |
-
-The CSV files don't include column names. Use Alibaba's [schema](https://github.com/alibaba/clusterdata/blob/master/cluster-trace-v2018/schema.txt) to see what each column means.
-
-### How the Project Works
-
-1. **Store the data (Jawad & Alisha):** Keep the original files in Amazon S3.
-2. **Prepare the data (Jawad & Alisha):** Use Spark to clean and combine the files, then save them in Parquet format.
-3. **Analyze the data (Sagesse):** Look for workload patterns and predict resource usage with machine learning.
-4. **Evaluate the results (Bhavna):** Compare processing time and prediction quality using different amounts of data and cluster sizes (use AWS EMR/AWS Glue).
+1. **Store the data (Jawad):** Store the raw trace data in Amazon S3.
+2. **Process the data (Alisha):** Build an Athena-based ETL pipeline to profile and clean the data, then prepare it for analysis.
+3. **Analyze workloads (Sagesse):** Train Linear Regression and XGBoost models to predict CPU and memory usage.
+4. **Evaluate performance (Bhavna):** Compare model accuracy and processing throughput as the machine count, training data, and monitoring interval change.
 
 **Project files:**
 
 - `main.py` — runs the pipeline.
 - `athena_client.py` — connects to Athena.
-- `pipeline/` — data-processing scripts.
+- `pipeline/` — ETL and data-processing scripts.
 - `ml.ipynb` — machine-learning analysis.
-- `results/` — generated reports.
+- `performance.ipynb` — performance and scalability evaluation.
+- `results/` — generated result tables and charts.
 
 ## Setup
 You need an authenticator app (Google Authenticator, Duo, etc.) added as an MFA device on your AWS account. Passkeys don't work with the CLI.
