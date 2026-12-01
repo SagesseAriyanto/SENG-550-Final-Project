@@ -29,10 +29,10 @@
 
 We use Alibaba's [`cluster-trace-v2018`](https://github.com/alibaba/clusterdata/blob/master/cluster-trace-v2018/trace_2018.md) to study and predict cloud resource usage.
 
-1. **Store the data (Jawad):** Store the raw trace data in Amazon S3.
-2. **Process the data (Alisha):** Build an Athena-based ETL pipeline to profile and clean the data, then prepare it for analysis.
-3. **Analyze workloads (Sagesse):** Train Linear Regression and XGBoost models to predict CPU and memory usage.
-4. **Evaluate performance (Bhavna):** Compare model accuracy and processing throughput as the machine count, training data, and monitoring interval change.
+1. **Store data (Jawad):** Store Alibaba's trace data in Amazon S3.
+2. **Process data (Alisha):** Use Athena SQL to profile, clean, and prepare the data.
+3. **Analyze workloads (Sagesse):** Train Linear Regression and XGBoost models to predict CPU and memory use.
+4. **Evaluate models (Bhavna):** Test model performance and scalability.
 
 **Project files:**
 
