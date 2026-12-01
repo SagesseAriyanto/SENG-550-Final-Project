@@ -172,7 +172,15 @@ You need an authenticator app (Google Authenticator, Duo, etc.) added as an MFA 
    - Evaluated dataset options and chose the Alibaba cluster-trace-v2018
 * **Bhavna Rikhi (`30171786`)**
   * **Technical Contributions:**
-    * **What:** `Placeholder`
-    * **Why:** `Placeholder`
-    * **How:** `Placeholder`
-  * **Non-Technical Contributions:** `Placeholder`
+    * **What:**
+      - Evaluated the prediction accuracy, processing throughput, and scalability of the ML models through three experiments, where the number of machines (Experiment 1), workload traces (Experiment 2), and monitoring intervals (Experiment 3) were increased.
+      - Stored evaluation metrics into csv files, and visualized results from each experiment using Matplotlib.
+    * **Why:**
+      - To test whether the ETL pipeline and ML models continue to perform well as the cluster size, workload trace volume, and monitoring frequency increase.
+    * **How:**
+      - Used the same ML models and features from `ml.ipynb` to query `features_1min`, `features_5min `, and `features_15min` in three experiments
+      - Experiment 1: The number of machines that are loaded from `features_5min` were gradually increased (50, 100, 250, 500, 1000, 2000) and the ML models (`Linear Regression` and `XGBoost`) were trained on days 0-5 and tested on days 6-7 for predicting CPU utilization and memory consumption. The `MAE`, `RMSE`, `R^2`, `query throughput (rows/sec)` for getting data from Athena, `training throughput (rows/sec)` for model training, and `prediction throughput (rows/sec)` for model predictions were determined and stored in `experiment1_results.csv`.
+      - Experiment 2: The number of days of data the models are trained on (workload traces) are gradually increased (from 1 to 6 days of workload trace data). The data from `features_5min` was used and the models were tested on days 6-7 of data for predicting CPU utilization and memory consumption. The `MAE`, `RMSE`, `R^2`, `query throughput (rows/sec)` for getting data from Athena, `training throughput (rows/sec)` for model training, and `prediction throughput (rows/sec)` for model predictions were determined and stored in `experiment2_results.csv`.
+      - Experiment 3: The monitoring interval for machine usage is increased from one reading per minute (`features_1min`) to one reading per 5 minutes (`features_5min`) and one reading per 15 minutes (`features_15min`). The ML models were trained to predict the CPU utilization and memory consumption for each interval's next window and were tested on days 6-7 of data. The `MAE`, `RMSE`, `R^2`, `query throughput (rows/sec)` for getting data from Athena, `training throughput (rows/sec)` for model training, and `prediction throughput (rows/sec)` for model predictions were determined and stored in `experiment3_results.csv`.
+  * **Non-Technical Contributions:**
+    - Discussed results of performance and scalability in the project report. 
