@@ -148,10 +148,22 @@ You need an authenticator app (Google Authenticator, Duo, etc.) added as an MFA 
     - Drafted the Abstract, Keywords, and Introduction with team placeholders.
 * **Alisha Malik (`30174405`)**
   * **Technical Contributions:**
-    * **What:** `Placeholder`
-    * **Why:** `Placeholder`
-    * **How:** `Placeholder`
-  * **Non-Technical Contributions:** `Placeholder`
+    * **What:**
+      - Co-led Part 1 (the ELT pipeline) with Ahmed
+      - Profiled and cleaned `machine_meta`, `container_meta` and `batch_task` in Amazon Athena (`clean_machine_meta`, `clean_container_meta`, `clean_batch_task`)
+      - Designed and built the galaxy-schema warehouse: two dimension tables (`dim_machine`, `dim_time`) and two fact tables (`fact_container_allocation`, `fact_batch_task`)
+      - Wrote the Athena client used by the pipeline and notebooks, and the main script that runs the pipeline
+    * **Why:**
+      - The raw trace has missing, invalid and inconsistent values that had to be found and fixed before analysis
+      - A galaxy schema lets container allocations and batch tasks be analyzed on a shared time dimension
+      - Transforming data in place with Athena (ELT) avoids moving large tables out of S3, and lets cleaning rules be changed and rerun without backfilling
+    * **How:**
+      - Profiled the three tables with SQL checks for missing values, duplicates, invalid ranges, status values and broken references, and saved the results as CSVs
+      - Turned each issue found into an Athena `CREATE TABLE AS SELECT` cleaning rule that writes Parquet to S3
+      - Verified the cleaning with before/after row count checks
+      - Made each step drop its table and delete its S3 files before rebuilding, so the whole pipeline can be rerun safely
+  * **Non-Technical Contributions:**
+    * Wrote the data profiling and cleaning findings report used for the report's dataset and preprocessing section
 * **Ahmed J. Tahmid (`30175756`)**
     * **What:** `
       - Helped split the project into 3 parts at the first meeting, and co-led Part 1 (the ELT pipeline) with Alisha
