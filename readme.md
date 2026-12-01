@@ -130,15 +130,22 @@ You need an authenticator app (Google Authenticator, Duo, etc.) added as an MFA 
    python main.py
    ```
 
-## Individual Contributions
-* **Sagesse Ariyanto (`30219629`)**
-  * **Technical Contributions:**
-    * **What:** `None yet.`
-    * **Why:** `N/A`
-    * **How:** `N/A`
-  * **Non-Technical Contributions:**
-    * Created the GitHub repository.
-    * Prepared the presentation and IEEE report templates.
+- **Sagesse Ariyanto (`30219629`)**
+  - **Technical Contributions:**
+    - **What:**
+      - Implemented Linear Regression and XGBoost models to predict 5-minute future CPU and memory usage (`target_cpu_next` and `target_mem_next`).
+      - Visualized model prediction performance using Matplotlib and generated evaluation comparison tables.
+    - **Why:**
+      - Forecast short-term resource demand from historical usage so organizations can predict peak hours and optimize costs.
+    - **How:**
+      - Queried `features_5min` (prepared by Jawad and Alisha) using Amazon Athena into a local DataFrame for 500 machines across 8 days, splitting into Days 0–5 (train) and Days 6–7 (test).
+      - Engineered 4 new features to improve accuracy: `cpu_trend` and `mem_trend` (usage change vs. 5 minutes ago), `cpu_spike` (peak jump above average), and `cpu_share` (average CPU work per active container).
+      - Paired Linear Regression (simple baseline) with XGBoost (decision tree that learns from past mistakes) to predict non-linear workload patterns, building on prior internship experience.
+      - Evaluated both models using MAE (steady trends), RMSE (spike errors), and $R^2$ (overall prediction accuracy).
+  - **Non-Technical Contributions:**
+    - Created and organized the team GitHub repository.
+    - Prepared the IEEE report and presentation templates.
+    - Drafted the Abstract, Keywords, and Introduction with team placeholders.
 * **Alisha Malik (`30174405`)**
   * **Technical Contributions:**
     * **What:** `Placeholder`
