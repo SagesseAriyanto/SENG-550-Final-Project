@@ -170,6 +170,9 @@ You need an authenticator app (Google Authenticator, Duo, etc.) added as an MFA 
       - Verified every stage with row-count checks and a row-by-row spot-check of lag and target alignment
   * **Non-Technical Contributions:** 
    - Evaluated dataset options and chose the Alibaba cluster-trace-v2018
+   - Managed the group's AWS account where I created IAM users for each teammate, fixed access and MFA issues and monitored costs with budget alerts
+   - Co-wrote (with Alisha) the data storage and ETL parts of the IEEE report: abstract, introduction (challenges and objectives), Background and Theory, dataset characteristics and 5Vs analysis, ELT implementation, tools and reproducibility, limitations, and conclusions
+    - Contributed to the IEEE references and the AWS setup notes for reproducibility
 * **Bhavna Rikhi (`30171786`)**
   * **Technical Contributions:**
     * **What:**
