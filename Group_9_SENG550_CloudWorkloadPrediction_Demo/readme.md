@@ -151,12 +151,12 @@ You need an authenticator app (Google Authenticator, Duo, etc.) added as an MFA 
   * **Non-Technical Contributions:**
     * Wrote the data profiling and cleaning findings report used for the report's dataset and preprocessing section
 * **Ahmed J. Tahmid (`30175756`)**
-    * **What:** `
-      - Helped split the project into 3 parts at the first meeting, and co-led Part 1 (the ELT pipeline) with Alisha
+    * **What:** 
+      - Helped split the project into 3 parts at the first meeting, and co-led Part 1 (the ELT pipeline)   with Alisha
       - Set up the group's AWS environment
       - Set up Athena and defined the 4 raw tables from the trace schema
       - Cleaned the data and converted it to Parquet split by day (`curated_machine_usage`)
-      - Averaged the readings into 1-, 5- and 15-minute tables `
+      - Averaged the readings into 1-, 5- and 15-minute tables
       - Built the ML feature tables `features_1min`, `features_5min` and `features_15min` with lag features, rolling mean/std, hour of day, machine capacity, container-reserved resources, and next-window CPU/memory targets
     * **Why:**
       - Raw readings arrive at irregular intervals (~10–60 s) with gaps, so forecasting models need evenly spaced windows
@@ -170,7 +170,7 @@ You need an authenticator app (Google Authenticator, Duo, etc.) added as an MFA 
        - Evaluated dataset options and chose the Alibaba cluster-trace-v2018
        - Managed the group's AWS account where I created IAM users for each teammate, fixed access and MFA issues and monitored costs with budget alerts
        - Co-wrote (with Alisha) the data storage and ETL parts of the IEEE report: abstract, introduction (challenges and objectives), Background and Theory, dataset characteristics and 5Vs analysis, ELT implementation, tools and                 reproducibility, limitations, and conclusions
-    - Contributed to the IEEE references and the AWS setup notes for reproducibility
+       - Contributed to the IEEE references and the AWS setup notes for reproducibility
 * **Bhavna Rikhi (`30171786`)**
   * **Technical Contributions:**
     * **What:**
